@@ -1,68 +1,232 @@
+// Star Wars Imperial Terminal UI Style Variables
+$imperial-background: #121212;  // Almost black background
+$imperial-red: #ff2a2a;        // Imperial red for titles and highlights
+$imperial-text: #a3e4f7;       // Light blue-tinted terminal text
+$imperial-accent: #ffffff;     // White for important text
+$imperial-border: #444444;     // Border color for elements
+$imperial-dark: #1a1a1a;       // Slightly lighter than background
+$imperial-button-bg: #222222;  // Button background
+$imperial-button-hover: #333333; // Button hover background
+
+// Base Styles
 html {
-  background-color: $backgroundColor;
+  background-color: $imperial-background;
 }
 
 body {
-  background-color: $backgroundColor;
-  color: $mainColor;
+  background-color: $imperial-background;
+  color: $imperial-text;
+  font-family: 'Courier New', monospace;
+  line-height: 1.4;
+  padding: 20px;
 }
 
 a {
   text-decoration: none;
   cursor: pointer;
+  color: $imperial-accent;
 }
 
 main {
-  max-width: 2088px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
+h1, h2 {
+  color: $imperial-red;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  border-bottom: 2px solid $imperial-red;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+pre {
+  background-color: $imperial-dark;
+  border: 1px solid $imperial-border;
+  padding: 15px;
+  margin: 10px 0;
+  overflow: auto;
+  color: $imperial-accent;
+  font-family: 'Courier New', monospace;
+}
+
+// Container Styles
+#mission-briefing {
+  border-left: 4px solid $imperial-red;
+  padding: 1rem 1rem 1rem 2rem;
+  margin-bottom: 2rem;
+  background-color: $imperial-dark;
+  
+  p {
+    margin: 0.5rem 0;
+    
+    &:first-child {
+      color: $imperial-red;
+      font-weight: bold;
+    }
+  }
+}
+
+#pile-container, #sequence-container, #result-container {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid $imperial-border;
+  background-color: $imperial-dark;
+}
+
+// Actions Container
+#actions-container {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid $imperial-border;
+  background-color: $imperial-dark;
+  
+  .command-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    
+    button {
+      width: 60px;
+      margin-right: 1.5rem;
+    }
+    
+    .command-desc {
+      flex-grow: 1;
+    }
+  }
+}
+
+// Control Container
+#control-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+// Button Styles
 button {
-  border: 1px solid black;
-  padding: 6px;
+  background-color: $imperial-button-bg;
+  color: $imperial-accent;
+  border: 1px solid $imperial-border;
+  padding: 10px 15px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: $imperial-button-hover;
+    border-color: $imperial-red;
+  }
+  
+  &#validate {
+    background-color: rgba($imperial-red, 0.2);
+    border-color: $imperial-red;
+    
+    &:hover {
+      background-color: rgba($imperial-red, 0.4);
+    }
+  }
 }
 
+// Result Container
+#message {
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+  
+  &.success {
+    color: #4eff4e; // Green for success
+  }
+  
+  &.fail {
+    color: $imperial-red; // Red for failure
+  }
+}
+
+// Assistance Container
 #assistance-container {
   margin-top: 20px;
-  border-top: 1px solid $mainColor;
+  border-top: 1px solid $imperial-border;
   padding-top: 10px;
   
   .hint-buttons {
     display: flex;
     gap: 10px;
     margin-bottom: 15px;
+    
+    @include media("<tablet") {
+      flex-direction: column;
+    }
   }
   
   .hint {
-    border: 1px solid $mainColor;
+    border: 1px solid $imperial-border;
     padding: 10px;
     margin-bottom: 15px;
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.3);
     
     p {
       margin: 5px 0;
     }
+    
+    strong {
+      color: $imperial-red;
+    }
   }
 }
 
+// Device Rotation Warning
 .rotate-device {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: $backgroundColor;
+  background: $imperial-background;
   z-index: 999;
-
   justify-content: center;
   align-items: center;
-  color: $mainColor;
+  color: $imperial-red;
   font-size: vwM(10);
-
   display: none;
 
   @include media("<tablet") {
     @media (orientation: landscape) {
       display: flex;
     }
+  }
+}
+
+// Responsive Adjustments
+@include media("<tablet") {
+  body {
+    padding: 10px;
+  }
+  
+  button {
+    padding: 8px 12px;
+  }
+}
+
+@include media("<phone") {
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.2rem;
+  }
+  
+  #mission-briefing {
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
   }
 }
