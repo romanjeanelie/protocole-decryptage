@@ -4,36 +4,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/src/scss/styles.scss" />
-    <title>Jeu de Tri</title>
+    <title>Protocole de Décryptage Droïde</title>
   </head>
   <body>
     <main>
-      <h1>Jeu de Tri</h1>
-      
+      <h1>Protocole Impérial de Décryptage Droïde</h1>
+
+      <div id="mission-briefing">
+        <p>TRANSMISSION IMPÉRIALE - NIVEAU DE SÉCURITÉ: ALPHA</p>
+        <p>Unité Droïde: R-3PL0</p>
+        <p>Mission: Décrypter les codes de séquence de cristaux Kyber capturés auprès de la Résistance</p>
+        <p>Localisation: Destroyer Stellaire "Finalizer" - Baie de Décryptage 7</p>
+        <br />
+
+        <p>
+          OBJECTIF : réaligner les cristaux Kyber dans l’ordre de stabilisation croissant afin de restaurer l'intégrité
+          du signal.
+        </p>
+        <br />
+        <p>
+          AVERTISSEMENT :
+          <br />
+          La visualisation des déplacements cristallins est désactivée pendant l’exécution, en raison d’une surcharge
+          énergétique. Le résultat du protocole sera affiché une fois le calcul terminé.
+          <br />
+          En cas de 5 échecs consécutifs, la séquence actuelle sera purgée et une nouvelle configuration chargée
+          conformément aux procédures de sécurité du système de décryptage impérial.
+        </p>
+      </div>
+
       <div id="pile-container">
-        <h2>Pile actuelle :</h2>
+        <h2>Séquence de Cristaux Kyber:</h2>
         <pre id="pile"></pre>
       </div>
 
       <div id="actions-container">
-        <h2>Actions :</h2>
-        <button id="sa">sa</button>
-        <button id="ra">ra</button>
-        <button id="rra">rra</button>
+        <h2>Commandes Droïde:</h2>
+        <div class="command-group">
+          <button id="sa">SX</button>
+          <span class="command-desc">Échange les deux premiers cristaux Kyber de la séquence</span>
+        </div>
+        <div class="command-group">
+          <button id="ra">RX</button>
+          <span class="command-desc">Déplace le premier cristal Kyber à la fin de la séquence</span>
+        </div>
+        <div class="command-group">
+          <button id="rra">RRX</button>
+          <span class="command-desc">Déplace le dernier cristal Kyber au début de la séquence</span>
+        </div>
       </div>
 
       <div id="sequence-container">
-        <h2>Séquence :</h2>
+        <h2>Séquence de Commandes:</h2>
         <pre id="sequence"></pre>
       </div>
 
       <div id="control-container">
-        <button id="validate">Valider</button>
-        <button id="reset">Réinitialiser</button>
+        <button id="validate">Exécuter Protocole</button>
+        <button id="reset">Réinitialiser Protocole</button>
       </div>
 
       <div id="result-container">
-        <h2>Résultat :</h2>
+        <h2>État de la Mission:</h2>
         <div id="message"></div>
       </div>
     </main>

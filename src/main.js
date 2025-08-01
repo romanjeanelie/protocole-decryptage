@@ -1,6 +1,6 @@
 // État du jeu
-let pile = [3, 2, 5, 1, 4]; // Pile initiale
-let sequence = []; // Séquence d'opérations
+let pile = [3, 2, 5, 1, 4]; // Séquence de cristaux Kyber initiale
+let sequence = []; // Séquence de commandes droïde
 let attempts = 0; // Nombre de tentatives
 
 // Éléments DOM
@@ -99,13 +99,13 @@ function executeSequence(array, sequence) {
     let newResult;
 
     switch (operation) {
-      case "sa":
+      case "sa": // SX - Protocole d'Échange X
         newResult = sa(result);
         break;
-      case "ra":
+      case "ra": // RX - Protocole de Rotation X
         newResult = ra(result);
         break;
-      case "rra":
+      case "rra": // RRX - Protocole de Rotation Inverse X
         newResult = rra(result);
         break;
       default:
@@ -124,10 +124,10 @@ function executeSequence(array, sequence) {
 function validate() {
   const result = executeSequence(pile, sequence);
   if (isSorted(result)) {
-    messageElement.textContent = "✅ Bravo !";
+    messageElement.textContent = "✅ Décryptage Réussi ! L'Empire est satisfait.";
     messageElement.style.color = "green";
   } else {
-    messageElement.textContent = "❌ Pas encore triée";
+    messageElement.textContent = "❌ Échec du Décryptage ! L'Empire exige la perfection.";
     messageElement.style.color = "red";
     attempts++;
 
@@ -149,7 +149,7 @@ function resetGame(newPile = false) {
     pile = puzzles[newIndex];
 
     attempts = 0;
-    alert("Nouvelle pile");
+    alert("Nouvelle Séquence de Cristaux Kyber Détectée");
   }
 
   sequence = [];
@@ -162,17 +162,17 @@ function resetGame(newPile = false) {
 
 // Event listeners pour les boutons
 saButton.addEventListener("click", () => {
-  sequence.push("sa");
+  sequence.push("sa"); // Commande SX
   updateDisplay();
 });
 
 raButton.addEventListener("click", () => {
-  sequence.push("ra");
+  sequence.push("ra"); // Commande RX
   updateDisplay();
 });
 
 rraButton.addEventListener("click", () => {
-  sequence.push("rra");
+  sequence.push("rra"); // Commande RRX
   updateDisplay();
 });
 
