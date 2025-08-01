@@ -1,0 +1,40 @@
+.component__title {
+  position: relative;
+  font-size: vw(150);
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: vw(90);
+
+  @include media('<tablet') {
+    font-size: vwM(70);
+    margin-right: unset;
+  }
+  h2 {
+    margin-right: vw(30);
+
+    .lineWrapper {
+      display: block;
+      line-height: 1;
+      &:nth-child(1) {
+        color: $mainColor;
+        font-style: italic;
+        transform: translate3d(-10%, 37%, 0);
+      }
+      &:nth-child(2) {
+        position: relative;
+        z-index: 1;
+
+        &::first-letter {
+          text-transform: uppercase;
+          font-style: italic;
+        }
+      }
+
+      .lineText {
+        display: block;
+        white-space: nowrap;
+      }
+    }
+  }
+}

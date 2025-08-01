@@ -1,0 +1,37 @@
+@mixin gradient-text($color: $white) {
+  color: $color;
+  background: linear-gradient(
+    90deg,
+    rgba($color, 1),
+    rgba($color, 1),
+    rgba($color, 0),
+    rgba($color, 0),
+    rgba($color, 0)
+  );
+  background-size: 500% auto;
+  background-position: 100% center;
+
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: showAnimation 4s ease-in-out;
+  animation-play-state: paused;
+  animation-delay: 0s;
+  animation-fill-mode: forwards;
+
+  &.show {
+    animation-play-state: running;
+  }
+  &.showFast {
+    // -webkit-text-fill-color: unset;
+    animation-play-state: running;
+    animation-duration: 2s;
+    animation-delay: 0s;
+  }
+
+  @keyframes showAnimation {
+    to {
+      background-position: 0% center;
+    }
+  }
+}

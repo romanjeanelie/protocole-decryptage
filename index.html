@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/scss/styles.scss" />
+    <title>Jeu de Tri</title>
+  </head>
+  <body>
+    <main>
+      <h1>Jeu de Tri</h1>
+      
+      <div id="pile-container">
+        <h2>Pile actuelle :</h2>
+        <pre id="pile"></pre>
+      </div>
+
+      <div id="actions-container">
+        <h2>Actions :</h2>
+        <button id="sa">sa</button>
+        <button id="ra">ra</button>
+        <button id="rra">rra</button>
+      </div>
+
+      <div id="sequence-container">
+        <h2>Séquence :</h2>
+        <pre id="sequence"></pre>
+      </div>
+
+      <div id="control-container">
+        <button id="validate">Valider</button>
+        <button id="reset">Réinitialiser</button>
+      </div>
+
+      <div id="result-container">
+        <h2>Résultat :</h2>
+        <div id="message"></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
