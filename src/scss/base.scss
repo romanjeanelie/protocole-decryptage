@@ -21,6 +21,29 @@ button {
   padding: 6px;
 }
 
+#assistance-container {
+  margin-top: 20px;
+  border-top: 1px solid $mainColor;
+  padding-top: 10px;
+  
+  .hint-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .hint {
+    border: 1px solid $mainColor;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: rgba(0, 0, 0, 0.1);
+    
+    p {
+      margin: 5px 0;
+    }
+  }
+}
+
 .rotate-device {
   position: fixed;
   top: 0;

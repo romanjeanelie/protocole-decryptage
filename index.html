@@ -68,6 +68,32 @@
         <h2>État de la Mission:</h2>
         <div id="message"></div>
       </div>
+
+      <div id="assistance-container">
+        <h2>Assistance technique</h2>
+        <div class="hint-buttons">
+          <button id="hint1-btn">Débloquer Indice 1</button>
+          <button id="hint2-btn">Débloquer Indice 2</button>
+          <button id="hint3-btn">Débloquer Indice 3</button>
+        </div>
+        <div class="hint-content">
+          <div id="hint1" class="hint" style="display: none;">
+            <p><strong>MODULE D'ANALYSE :</strong></p>
+            <p>Plusieurs cristaux semblent instables. Une réorganisation logique de leurs valeurs de résonance pourrait rétablir la structure du signal.</p>
+            <p>Hypothèse : la séquence correcte suit une progression énergétique croissante.</p>
+          </div>
+          <div id="hint2" class="hint" style="display: none;">
+            <p><strong>OBSERVATION D'INGÉNIERIE :</strong></p>
+            <p>L'énergie résiduelle est anormalement concentrée autour du cristal à valeur minimale.</p>
+            <p>Suggestion : ramener le cristal le plus faible en tête de séquence pour débuter l'alignement.</p>
+          </div>
+          <div id="hint3" class="hint" style="display: none;">
+            <p><strong>ALERTE PRIORITAIRE :</strong></p>
+            <p>Les données suggèrent que l'utilisation de la commande RRX à la 3e ou 4e position de la séquence pourrait optimiser la synchronisation cristalline.</p>
+            <p>Note : les permutations initiales sont critiques.</p>
+          </div>
+        </div>
+      </div>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

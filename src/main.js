@@ -2,6 +2,7 @@
 let pile = [3, 2, 5, 1, 4]; // Séquence de cristaux Kyber initiale
 let sequence = []; // Séquence de commandes droïde
 let attempts = 0; // Nombre de tentatives
+let unlockedHints = [false, false, false]; // Suivi des indices débloqués
 
 // Éléments DOM
 const pileElement = document.getElementById("pile");
@@ -14,6 +15,16 @@ const raButton = document.getElementById("ra");
 const rraButton = document.getElementById("rra");
 const validateButton = document.getElementById("validate");
 const resetButton = document.getElementById("reset");
+
+// Boutons d'indices
+const hint1Button = document.getElementById("hint1-btn");
+const hint2Button = document.getElementById("hint2-btn");
+const hint3Button = document.getElementById("hint3-btn");
+
+// Éléments d'indices
+const hint1Element = document.getElementById("hint1");
+const hint2Element = document.getElementById("hint2");
+const hint3Element = document.getElementById("hint3");
 
 // Config
 const maxAttempts = 5;
@@ -160,6 +171,28 @@ function resetGame(newPile = false) {
   }, 1000);
 }
 
+// Révéler un indice
+function revealHint(hintIndex) {
+  // Si l'indice n'a pas encore été débloqué
+  if (!unlockedHints[hintIndex]) {
+    // Marquer comme débloqué
+    unlockedHints[hintIndex] = true;
+    
+    // Afficher l'élément d'indice
+    const hintElement = document.getElementById(`hint${hintIndex + 1}`);
+    if (hintElement) {
+      hintElement.style.display = "block";
+    }
+    
+    // Désactiver le bouton correspondant
+    const hintButton = document.getElementById(`hint${hintIndex + 1}-btn`);
+    if (hintButton) {
+      hintButton.disabled = true;
+      hintButton.textContent = `Indice ${hintIndex + 1} Débloqué`;
+    }
+  }
+}
+
 // Event listeners pour les boutons
 saButton.addEventListener("click", () => {
   sequence.push("sa"); // Commande SX
@@ -188,3 +221,8 @@ document.addEventListener("DOMContentLoaded", () => {
 if (document.readyState === "interactive" || document.readyState === "complete") {
   resetGame(false);
 }
+
+// Event listeners pour les boutons d'indices
+hint1Button.addEventListener("click", () => revealHint(0));
+hint2Button.addEventListener("click", () => revealHint(1));
+hint3Button.addEventListener("click", () => revealHint(2));
