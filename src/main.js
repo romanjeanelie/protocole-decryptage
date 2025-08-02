@@ -1,5 +1,10 @@
 // État du jeu
-let pile = [3, 2, 5, 1, 4]; // Séquence de cristaux Kyber initiale
+// Séquence de cristaux Kyber initiale
+let piles = [
+  [2, 1, 4, 3], // Easy
+  [3, 5, 1, 4, 2], // Medium
+  [6, 2, 4, 1, 5, 3], // Hard
+];
 let sequence = []; // Séquence de commandes droïde
 let attempts = 0; // Nombre de tentatives
 let unlockedHints = [false, false, false]; // Suivi des indices débloqués
@@ -27,29 +32,25 @@ const hint2Element = document.getElementById("hint2");
 const hint3Element = document.getElementById("hint3");
 
 // Config
-const maxAttempts = 5;
+// const maxAttempts = 5;
 
-const puzzles = [
-  [3, 2, 5, 1, 4],
-  [4, 1, 3, 2],
-  [5, 3, 1, 4, 2],
-  [2, 4, 5, 1, 3],
-  [6, 2, 4, 1, 5, 3],
-  [5, 1, 4, 3, 2],
-  [4, 3, 2, 6, 1, 5],
-  [3, 5, 2, 4, 1],
-  [5, 2, 4, 1, 3],
-  [6, 3, 2, 5, 1, 4],
-  [4, 5, 1, 6, 3, 2],
-  [3, 1, 5, 4, 2],
-  [2, 5, 4, 1, 3],
-  [4, 2, 6, 1, 3, 5],
-  [3, 6, 2, 5, 1, 4],
-];
+// Get level
+const urlParams = new URLSearchParams(window.location.search);
+const difficulty = urlParams.get("difficulty"); // 'easy', 'medium', 'hard'
+let pile;
 
-// Local storage
-const puzzlesIndex = Number(localStorage.getItem("puzzlesIndex") || 0) % puzzles.length;
-pile = puzzles[puzzlesIndex];
+switch (difficulty) {
+  case "medium":
+    pile = [...piles[1]];
+    break;
+  case "hard":
+    pile = [...piles[2]];
+    break;
+  case "easy":
+  default:
+    pile = [...piles[0]];
+    break;
+}
 
 // Initialisation de l'affichage
 function updateDisplay() {
@@ -108,15 +109,17 @@ function executeSequence(array, sequence) {
   for (let i = 0; i < sequence.length; i++) {
     const operation = sequence[i];
     let newResult;
-
     switch (operation) {
-      case "sa": // SX - Protocole d'Échange X
+      case "sa":
+      case "SX": // SX - Protocole d'Échange X
         newResult = sa(result);
         break;
-      case "ra": // RX - Protocole de Rotation X
+      case "ra":
+      case "RX": // RX - Protocole de Rotation X
         newResult = ra(result);
         break;
-      case "rra": // RRX - Protocole de Rotation Inverse X
+      case "rra":
+      case "RRX": // RRX - Protocole de Rotation Inverse X
         newResult = rra(result);
         break;
       default:
@@ -135,18 +138,24 @@ function executeSequence(array, sequence) {
 function validate() {
   const result = executeSequence(pile, sequence);
   if (isSorted(result)) {
-    messageElement.textContent = "✅ Décryptage Réussi ! L'Empire est satisfait.";
+    messageElement.textContent =
+      "Séquence après exécution: " +
+      JSON.stringify(result) +
+      "\n ✅ Décryptage Réussi ! Bien joué jeune Padawan !\n Tu as su déjouer les mystères informatiques pour obtenir l'indice sur l'emplacement de ton précieux sabre laser :\n\n LA TETE DANS LES ETOILES\n\n";
     messageElement.style.color = "green";
   } else {
-    messageElement.textContent = "❌ Échec du Décryptage ! L'Empire exige la perfection.";
+    messageElement.textContent =
+      "Séquence après exécution: " +
+      JSON.stringify(result) +
+      "\n ❌ Échec du Décryptage ! L'Empire exige la perfection.";
     messageElement.style.color = "red";
     attempts++;
 
     // resetGame(false);
 
-    if (attempts >= maxAttempts) {
-      resetGame(true);
-    }
+    // if (attempts >= maxAttempts) {
+    //   resetGame(true);
+    // }
   }
 }
 
@@ -177,13 +186,13 @@ function revealHint(hintIndex) {
   if (!unlockedHints[hintIndex]) {
     // Marquer comme débloqué
     unlockedHints[hintIndex] = true;
-    
+
     // Afficher l'élément d'indice
     const hintElement = document.getElementById(`hint${hintIndex + 1}`);
     if (hintElement) {
       hintElement.style.display = "block";
     }
-    
+
     // Désactiver le bouton correspondant
     const hintButton = document.getElementById(`hint${hintIndex + 1}-btn`);
     if (hintButton) {
@@ -195,17 +204,17 @@ function revealHint(hintIndex) {
 
 // Event listeners pour les boutons
 saButton.addEventListener("click", () => {
-  sequence.push("sa"); // Commande SX
+  sequence.push("SX"); // Commande SX
   updateDisplay();
 });
 
 raButton.addEventListener("click", () => {
-  sequence.push("ra"); // Commande RX
+  sequence.push("RX"); // Commande RX
   updateDisplay();
 });
 
 rraButton.addEventListener("click", () => {
-  sequence.push("rra"); // Commande RRX
+  sequence.push("RRX"); // Commande RRX
   updateDisplay();
 });
 
